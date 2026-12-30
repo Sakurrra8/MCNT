@@ -1,0 +1,64 @@
+cff-version: 1.2.0
+title: "MCNT: Monte Carlo Neutral Transport Code with Particle-History Wall Erosion Diagnostics"
+message: "If you use this software in your research, please cite the foundational MCNT methodology paper listed below."
+type: software
+authors:
+  - family-names: "Bian"
+    given-names: "Yu"
+    affiliation: "PSI&APD Research Group, School of Physics, Dalian University of Technology"
+repository-code: "https://github.com/Sakurrra8/MCNT"
+license: MIT
+keywords:
+  - tokamak
+  - neutral particle transport
+  - Monte Carlo
+  - charge-exchange neutrals
+  - physical sputtering
+  - plasma-wall interaction
+  - tungsten erosion
+preferred-citation:
+  type: article
+  title: "Development of Monte Carlo neutral transport code and the application to methane seeding plasma detachment"
+  authors:
+    - family-names: "Bian"
+      given-names: "Yu"
+    - family-names: "Wang"
+      given-names: "Yilin"
+    - family-names: "Sang"
+      given-names: "Chaofeng"
+    - family-names: "Wu"
+      given-names: "Yihan"
+    - family-names: "Zhang"
+      given-names: "Mingzhou"
+    - family-names: "Wang"
+      given-names: "Yue"
+  journal: "Contributions to Plasma Physics"
+  volume: 64
+  issue: "7-8"
+  start: "e202300148"
+  year: 2024
+  doi: "10.1002/ctpp.202300148"
+  url: "https://doi.org/10.1002/ctpp.202300148"
+references:
+  - type: article
+    title: "Development of Monte Carlo neutral transport code and the application to methane seeding plasma detachment"
+    authors:
+      - family-names: "Bian"
+        given-names: "Yu"
+      - family-names: "Wang"
+        given-names: "Yilin"
+      - family-names: "Sang"
+        given-names: "Chaofeng"
+      - family-names: "Wu"
+        given-names: "Yihan"
+      - family-names: "Zhang"
+        given-names: "Mingzhou"
+      - family-names: "Wang"
+        given-names: "Yue"
+    journal: "Contributions to Plasma Physics"
+    volume: 64
+    issue: "7-8"
+    start: "e202300148"
+    year: 2024
+    doi: "10.1002/ctpp.202300148"
+    url: "https://doi.org/10.1002/ctpp.202300148"

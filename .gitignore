@@ -1,0 +1,34 @@
+# Build outputs
+build/
+bin/
+obj/
+*.o
+*.d
+*.exe
+edit
+mcnt
+mcnt_wide
+
+# Simulation outputs & local logs
+Outputfile/
+*.h5
+*.log
+!config/*.log
+doc/
+
+# User-supplied case data (not tracked in clean code repository)
+case_input/*
+!case_input/README.md
+
+# External third-party atomic / PMI databases (not redistributed)
+Inputfile/database/*
+!Inputfile/database/README.md
+
+# Editor / OS / Python artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.venv/

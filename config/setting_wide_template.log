@@ -1,0 +1,108 @@
+# MCNT Settings Template — SOLPS-ITER Wide-Grid Mode (Requires `make WIDE=1`)
+Inputpath Inputfile/                         # Root directory for external input files (contains database/)
+Casepath case_input/YOUR_WIDE_CASE/          # Case directory containing wide/ and 2D_data/
+Outputpath Outputfile/YOUR_WIDE_RUN/         # Output directory (must exist before running)
+Databasepath Inputfile/database/             # Directory containing AMJUEL/HYDHEL/TRIM/sputtering tables
+N_poloidal          12000                    # MUST equal total B2 cells (wide_ncv in wide/cells.txt)
+N_radial            1                        # MUST be 1 for GridType wide
+
+K_log               0
+StepLog             0
+K_H2_elastic        1
+K_EcrossBDrift      0
+K_Recyc             1
+K_Rec               1
+K_Methane           0
+K_C                 0
+K_Ar                0
+K_database          2
+K_database_Pra      2
+K_Maxwell           1
+K_Ei                2                        # K_Ei=1 is not supported on wide grids
+K_WallRefl          1
+K_backScatter       1
+K_MarColl           1
+K_flight            1
+K_CX_impurity       1
+K_Puff              0   0   0   0   0
+K_D2Flight          0
+K_abnormal_transport 1
+K_Reflect           2
+K_ReflectDirection  3
+backGridBoundry     1
+K_Prob              1
+K_H                 0
+K_D                 1
+K_T                 0                        # Wide-grid mode currently supports D/D+ recycling faces only
+K_back              2
+K_dn                1                        # K_dn=2 is not supported on wide grids
+Ratio_T             0
+K_CX_DT             0
+K_DT                0
+K_Wallelement       1
+
+dt                  1.e-8
+t_max               10
+numPar_flight       50000
+numPar_flight_D2    0
+numPar_flight_T2    0
+numPar_flight_CD4   0
+numPar_flight_Target 1000000
+Num_D2_pump         0
+Num_T2_pump         0
+Num_CD4_pump        0
+coeff_recyc_target  1
+coeff_ercyc_wall    1
+coeff_puff          0.99
+
+# =============================================================================
+# Wide-Grid Specific & Optional Named Settings
+# =============================================================================
+GridType                wide                 # Enables wide-grid loader (reads Casepath/wide/*)
+WallSegmentFile         shapedata/wall_segment.txt
+ToroidalGeometry        toroidal             # Or: cylinder <L_m> (e.g., cylinder 1.0 for EIRENE NLTRZ)
+K_DBoundarySource       0                    # MUST be 0 on wide grids (wall faces recycle directly via wide/targets.txt)
+
+# Per-label surface recycling & material mapping (EIRENE ZNML = 100*mass + Z; e.g., W=18474, Fe=5626, C=1206)
+# WallLabelSurface      1   18474   1.0      # Label 1 (inner target): Tungsten, RECYCT=1.0
+# WallLabelSurface      2   18474   1.0      # Label 2 (outer target): Tungsten, RECYCT=1.0
+# WallLabelSurface      3   18474   1.0      # Label 3+ (main-chamber wall faces): Tungsten, RECYCT=1.0
+# TrimTables            D_on_Fe D_on_C       # Extra TRIM files inside Inputpath/database/ if multi-material walls are used
+# PuffWallSegment       0                    # Required if gas puffing (K_Pump) is enabled on a wide grid
+
+K_DWTrimReflection      1
+DWTrimDatabase          D_on_W
+K_EireneWallSide        1
+DTargetIncidentModel    1
+DTargetSheathFactor     -1.0
+DTargetIncidentSamples  4096
+SurfaceTemperature_eV   0.1
+D2SurfaceTemperature_eV -1
+D2InterfaceEWALL_eV     -0.0388
+DWTrimERMIN_eV          1.0
+D2ElasticModel          3
+DCxProductSampling      0
+K_NNCs                  0
+K_WSputterDiagnostics   1
+K_TrackLengthSources    0                    # Set 1 to also output track-length reaction estimators (SnTL_*)
+
+MCMode                  1
+MCObjective             W_sputter_physical_wall
+MCPilotHistories        2000
+MCMinHistoriesPerStratum 100000
+MCMinPilotNonzero       5
+MCMinProductionNonzero  5
+MCMaxPilotHistories     100000
+MCHighEnergyThresholdEV 220
+MCVarianceFloor         1.e-6
+RandomSeed              2026092401
+HistoryThreads          1
+
+OutputMode              benchmark_core       # wall_only | benchmark_core | diagnostic | legacy_full
+WallH5Level             1
+WallHistEnergyBins      1600
+WallHistEnergyMaxEV     8000
+WallH5ChunkRows         65536
+WallH5Compression       4
+
+MeshMode                3                    # MUST be 3 for GridType wide

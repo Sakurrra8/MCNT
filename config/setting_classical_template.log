@@ -1,0 +1,132 @@
+# MCNT Settings Template — Classical SOLPS-ITER Structured B2 + Triangular Mesh (MeshMode 3)
+Inputpath Inputfile/                         # Root directory for external input files (contains database/)
+Casepath case_input/YOUR_CASE_NAME/          # Case directory (see docs/CASE_SETUP_GUIDE.md)
+Outputpath Outputfile/YOUR_RUN_NAME/         # Output directory (must exist before running; overridden if CLI arg 2 is given)
+Databasepath Inputfile/database/             # Directory containing AMJUEL/HYDHEL/TRIM/sputtering tables
+N_poloidal          98                       # B2 poloidal grid size INCLUDING 2 guard cells (e.g., 96 real + 2 = 98)
+N_radial            38                       # B2 radial grid size INCLUDING 2 guard cells (e.g., 36 real + 2 = 38)
+
+K_log               0                        # 0: off, 1: dump per-particle trajectory logs (debug only)
+StepLog             0                        # 0: off, 1: verbose per-step diagnostic log (debug only)
+K_H2_elastic        1                        # 1: enable D2-D+ elastic collisions (kernel selected by D2ElasticModel)
+K_EcrossBDrift      0                        # 0: off, 1: include E x B drift for charged intermediates
+K_Recyc             1                        # 1: enable divertor target recycling neutral source
+K_Rec               1                        # 1: enable volumetric plasma recombination neutral source
+K_Methane           0                        # 0: off, 1: CD4 puffing/transport
+K_C                 0                        # 0: off, 1: C impurity transport
+K_Ar                0                        # 0: off, 1: Ar impurity transport
+K_database          2                        # 1: ADAS, 2: EIRENE (AMJUEL/HYDHEL — recommended CPC baseline)
+K_database_Pra      2                        # 1: ADAS, 2: EIRENE H.10/H.8 energy-weighted radiative rates
+K_Maxwell           1                        # 1: EIRENE-aligned Maxwellian velocity sampling; 2: legacy fast Maxwell
+K_Ei                2                        # 1: read SOLPS ei_Dion_l/r; 2: use 2*Ti + 3*Te (fallback when DTargetIncidentModel=0)
+K_WallRefl          1                        # 1: TRIM reflection model; 2: fixed reflection coefficients
+K_backScatter       1                        # 1: probabilistic fast reflection vs thermal re-emission; 2: legacy
+K_MarColl           1                        # 1: separate MAR/MAD/MAI sub-reactions; 2: lumped reaction
+K_flight            1                        # 1: mean-free-path flight tracking (required for MeshMode 3); 2: fixed dt
+K_CX_impurity       1                        # 1: enable impurity CX reactions (when impurity species active)
+K_Puff              0   0   0   0   0        # Gas puff port switches (5 ports; 0 = off)
+K_D2Flight          0                        # 0: local D2+ balance (EIRENE NFOL=-1); 1: track D2+ flights
+K_abnormal_transport 1                       # 1: anomalous radial transport for charged test particles
+K_Reflect           2                        # 1: Eckstein empirical fit; 2: TRIM Rn/RE tables; 3: raw TRIM grid
+K_ReflectDirection  3                        # Fallback reflection direction when K_DWTrimReflection=0 (1: cos, 2: half-cos, 3: specular)
+backGridBoundry     1                        # 1: handle return into plasma grid across vacuum/plasma boundary
+K_Prob              1                        # 1: sum reaction rates/cross-sections; 2: sum collision probabilities
+K_H                 0                        # 1: simulate H/H2
+K_D                 1                        # 1: simulate D/D2 (CPC paper baseline)
+K_T                 0                        # 1: simulate T/T2
+K_back              2                        # Main plasma background ion species: 1=H+, 2=D+, 3=T+
+K_dn                1                        # 1: fixed D_perp = 0.3 m^2/s; 2: read Casepath/dn3da.data
+Ratio_T             0                        # Tritium ion fraction n_T / n_all (0 for pure D plasma)
+K_CX_DT             0                        # 0: off, 1: cross-isotope D-T charge exchange
+K_DT                0                        # 0: off, 1: D-T reactor mode
+K_Wallelement       1                        # Wall element: 1=W (tungsten), 2=C (carbon)
+
+dt                  1.e-8                    # Time step [s] (for charged-particle/fixed-dt stepping)
+t_max               10                       # Maximum tracking time per particle history [s]
+numPar_flight       50000                    # Monte Carlo histories for volumetric recombination source
+numPar_flight_D2    0                        # Histories for D2 gas puff source (0 = disabled)
+numPar_flight_T2    0                        # Histories for T2 gas puff source (0 = disabled)
+numPar_flight_CD4   0                        # Histories for CD4 puff source (0 = disabled)
+numPar_flight_Target 1000000                 # Total Monte Carlo histories for divertor target recycling strata
+Num_D2_pump         0                        # D2 puffing rate [s^-1]
+Num_T2_pump         0                        # T2 puffing rate [s^-1]
+Num_CD4_pump        0                        # CD4 puffing rate [s^-1]
+coeff_recyc_target  1                        # Divertor target particle recycling coefficient [0..1]
+coeff_ercyc_wall    1                        # Main-chamber wall particle recycling coefficient [0..1]
+coeff_puff          0.99                     # Recycling coefficient at pumping/puffing surface [0..1]
+
+# =============================================================================
+# Optional Named Parameters (order-independent; place before or after MeshMode)
+# NOTE: All lines ABOVE this banner are read positionally in exact order!
+# =============================================================================
+
+# --- Grid & Geometry ---
+GridType                classical            # classical | wide
+WallSegmentFile         shapedata/wall_segment.txt
+ToroidalGeometry        toroidal             # toroidal (V=2*pi*R*A) | cylinder <L_m>
+K_EireneWallSide        1                    # 0: two-sided, 1: EIRENE ILSIDE=1 absorb back-side, 2: transparent back-side
+
+# --- Target & Radial-Boundary Recycling Sources (CPC Paper Baseline) ---
+K_DTargetSourceMode     1                    # 1: profiles_data/recycled_neutral_flux_D_{l,r}.data; 2: compute from ni*|ua|
+DTargetIncidentModel    1                    # 0: legacy mean; 1: EIRENE NEMODS=7 drifting flux + sheath; 2: normal monoenergetic
+DTargetSheathFactor     -1.0                 # <=0: dynamic EIRENE sheath factor; >0: fixed multiplier of Te
+DTargetIncidentSamples  4096                 # Quasi-random samples per target cell for source-weight averaging
+K_DBoundarySource       1                    # 1: enable SOLPS PFR/outer-SOL radial ion flux (FNIY) recycling strata
+DBoundaryLaunchModel    0                    # 0: EIRENE surface recycling; 1: direct outward neutral sensitivity
+numPar_flight_DBoundary 500000               # Total Monte Carlo histories for radial boundary source strata
+DBoundaryFluxFile       2D_data/fnay_Dplus.dat
+
+# --- Surface Reflection & Molecular/Atomic Physics ---
+K_DWTrimReflection      1                    # 1: sample full 3D energy/polar/azimuth quantiles from TRIM database
+DWTrimDatabase          D_on_W               # Filename inside Inputpath/database/ (84-block EIRENE TRIM format)
+K_DWTargetActualAngle   1                    # 1: use local B-field-to-target-normal angle (used in legacy mode 0)
+SurfaceTemperature_eV   0.1                  # Physical wall thermal re-emission temperature [eV]
+D2SurfaceTemperature_eV -1                   # -1: inherit SurfaceTemperature_eV; >0: D2-only override [eV]
+D2InterfaceEWALL_eV     -0.0388              # Negative: thermal flux temperature [eV]; positive: monoenergetic [eV]
+DWTrimERMIN_eV          1.0                  # Disable fast TRIM reflection below this incident energy [eV]
+D2ElasticModel          3                    # 0: off; 1: H.3 moment; 2: EIRENE default; 3: H.0/H.1/H.3 sigma*v rejection
+DCxProductSampling      0                    # 0: drifting Maxwellian ion partner; 1: HYDHEL H.1 sigma*g rejection
+K_NNCs                  0                    # 0: neutral-neutral collisions off; 1: on
+NNCollisionModel        0                    # 0: binary elastic; 1: EIRENE BGK
+
+# --- Stratified Sampling & Particle-History Erosion Diagnostics ---
+MCMode                  1                    # 0: ordinary MC; 1: Neyman-optimal pilot+production allocation; 2: fixed EIRENE strata
+MCObjective             W_sputter_physical_wall  # W_sputter_physical_wall | physical_wall_flux | total_surface_flux
+MCPilotHistories        2000                 # Initial pilot histories across D/D2 target & boundary strata
+MCMinHistoriesPerStratum 100000              # Floor histories per active production stratum
+MCMinPilotNonzero       5                    # Minimum nonzero QoI pilot histories per stratum before allocation
+MCMinProductionNonzero  5                    # Minimum nonzero QoI histories required for resolved status
+MCMaxPilotHistories     100000               # Hard cap on adaptive pilot expansion
+MCHighEnergyThresholdEV 220                  # Diagnostic threshold [eV] for high-energy CX tracking
+MCVarianceFloor         1.e-6                # Floor on stratum sample sigma for pilot allocation
+K_WSputterDiagnostics   1                    # 1: load Databasepath/D_W_sputtered.data and tally tungsten sputtering
+RandomSeed              2026092401           # 64-bit RNG seed
+HistoryThreads          1                    # Serial history execution (keep 1 for deterministic history tracking)
+
+# --- Variance Reduction (disabled in baseline; optional) ---
+K_Roulette              0                    # 0: off, 1: Russian roulette
+W_RouletteMin           0.05
+W_RouletteTarget        0.2
+K_Splitting             0                    # 0: off, 1: regional importance splitting
+W_SplitMax              2.0
+W_SplitTarget           1.0
+W_SplitMin              0.05
+MaxSplit                4
+MaxSplitDepth           1
+ImportanceOutside       1.0
+ImportanceDivertor      2.0
+ImportanceMainChamber   1.0
+ImportanceMainPoloidalBegin 25
+ImportanceMainPoloidalEnd   72
+
+# --- Output & HDF5 Wall-Impact Tracker ---
+K_H5Output              1                    # Kept for legacy compatibility; controlled by OutputMode
+OutputMode              diagnostic           # wall_only | benchmark_core | diagnostic | legacy_full
+WallH5Level             2                    # 0: Minimal, 1: Diagnostic (marginal + history variance), 2: Full (+ event list)
+WallHistEnergyBins      1600                 # Number of uniform energy bins in [0, WallHistEnergyMaxEV]
+WallHistEnergyMaxEV     8000                 # Upper energy bound [eV] of wall-impact histograms (overflow piles into last bin)
+WallH5ChunkRows         65536                # HDF5 chunk row size for sparse/event datasets
+WallH5Compression       4                    # HDF5 gzip compression level (0-9)
+
+# --- Mesh Mode (must be 3 for triangular EIRENE mesh) ---
+MeshMode                3                    # 1: structured orthogonal, 2: extended mesh, 3: triangular mesh (recommended)

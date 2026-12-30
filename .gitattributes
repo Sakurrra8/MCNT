@@ -1,0 +1,14 @@
+# Enforce LF line endings for cross-platform (Linux/WSL/HPC) compatibility
+* text=auto eol=lf
+
+*.cpp text eol=lf
+*.h text eol=lf
+*.md text eol=lf
+*.log text eol=lf
+*.cff text eol=lf
+*.txt text eol=lf
+Makefile text eol=lf
+CMakeLists.txt text eol=lf
+LICENSE text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
